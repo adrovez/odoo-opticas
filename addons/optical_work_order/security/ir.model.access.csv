@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ot_stage_user,ot.stage user,model_optical_work_order_stage,base.group_user,1,1,1,1
+access_ot_user,ot user,model_optical_work_order,base.group_user,1,1,1,1
+access_ot_line_user,ot.line user,model_optical_work_order_line,base.group_user,1,1,1,1
+access_ot_cuota_user,ot.cuota user,model_optical_work_order_cuota,base.group_user,1,1,1,1
+access_ot_log_user,ot.log user,model_optical_work_order_log,base.group_user,1,1,1,1

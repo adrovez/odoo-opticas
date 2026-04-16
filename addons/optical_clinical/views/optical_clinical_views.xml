@@ -1,0 +1,538 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- ANAMNESIS (vista independiente para historial)          -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <record id="view_optical_anamnesis_form" model="ir.ui.view">
+        <field name="name">optical.anamnesis.form</field>
+        <field name="model">optical.anamnesis</field>
+        <field name="arch" type="xml">
+            <form string="Anamnesis">
+                <sheet>
+                    <group>
+                        <group string="Datos">
+                            <field name="paciente_id"/>
+                            <field name="fecha_ingreso"/>
+                            <field name="responsable_id"/>
+                            <field name="sucursal_id"/>
+                        </group>
+                        <group string="Antecedentes de Salud">
+                            <field name="hipertension"/>
+                            <field name="diabetes"/>
+                            <field name="alergias"/>
+                            <field name="usa_lentes"/>
+                        </group>
+                    </group>
+                    <group string="Observaciones">
+                        <field name="observacion" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_optical_anamnesis_list" model="ir.ui.view">
+        <field name="name">optical.anamnesis.list</field>
+        <field name="model">optical.anamnesis</field>
+        <field name="arch" type="xml">
+            <tree string="Anamnesis">
+                <field name="fecha_ingreso"/>
+                <field name="paciente_id"/>
+                <field name="sucursal_id"/>
+                <field name="responsable_id"/>
+                <field name="hipertension"/>
+                <field name="diabetes"/>
+                <field name="alergias"/>
+                <field name="usa_lentes"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_optical_anamnesis" model="ir.actions.act_window">
+        <field name="name">Anamnesis</field>
+        <field name="res_model">optical.anamnesis</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- RECETA ÓPTICA (vista independiente para historial)      -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <record id="view_optical_prescription_form" model="ir.ui.view">
+        <field name="name">optical.prescription.form</field>
+        <field name="model">optical.prescription</field>
+        <field name="arch" type="xml">
+            <form string="Receta Óptica">
+                <sheet>
+                    <!-- Cabecera -->
+                    <group>
+                        <group>
+                            <field name="paciente_id"/>
+                            <field name="fecha"/>
+                            <field name="responsable_id"/>
+                        </group>
+                        <group>
+                            <field name="urgente"/>
+                            <field name="laboratorio_externo" string="Cristales de Laboratorio"/>
+                        </group>
+                    </group>
+
+                    <!-- ═══════════ SECCIÓN LEJOS ═══════════ -->
+                    <div class="row align-items-center mb-2 mt-2">
+                        <div class="col-auto">
+                            <field name="incluir_lejos" widget="boolean_toggle"/>
+                        </div>
+                        <div class="col">
+                            <label for="incluir_lejos" class="fw-bold"/>
+                        </div>
+                    </div>
+
+                    <div invisible="not incluir_lejos">
+                        <table class="table table-sm table-bordered table-striped">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th style="width:60px;"></th>
+                                    <th>Esférico</th>
+                                    <th>Cilíndrico</th>
+                                    <th>Eje</th>
+                                    <th>Observación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold align-middle">OD</td>
+                                    <td><field name="od_lejos_esferico" nolabel="1" class="w-100"/></td>
+                                    <td><field name="od_lejos_cilindro" nolabel="1" class="w-100"/></td>
+                                    <td><field name="od_lejos_eje"      nolabel="1" class="w-100"/></td>
+                                    <td><field name="od_lejos_obs"      nolabel="1" class="w-100"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold align-middle">OI</td>
+                                    <td><field name="oi_lejos_esferico" nolabel="1" class="w-100"/></td>
+                                    <td><field name="oi_lejos_cilindro" nolabel="1" class="w-100"/></td>
+                                    <td><field name="oi_lejos_eje"      nolabel="1" class="w-100"/></td>
+                                    <td><field name="oi_lejos_obs"      nolabel="1" class="w-100"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold align-middle">DP</td>
+                                    <td><field name="dp_lejos"     nolabel="1" class="w-100"/></td>
+                                    <td colspan="2"><field name="dp_lejos_obs" nolabel="1" class="w-100"/></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold align-middle">ADD</td>
+                                    <td><field name="add_esfera" nolabel="1" class="w-100"/></td>
+                                    <td colspan="3" class="text-muted small align-middle">
+                                        Si ADD > 0, los campos Cerca se calculan automáticamente.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- ═══════════ SECCIÓN CERCA ═══════════ -->
+                    <div class="row align-items-center mb-2 mt-3">
+                        <div class="col-auto">
+                            <field name="incluir_cerca" widget="boolean_toggle"/>
+                        </div>
+                        <div class="col">
+                            <label for="incluir_cerca" class="fw-bold"/>
+                        </div>
+                    </div>
+
+                    <div invisible="not incluir_cerca">
+                        <table class="table table-sm table-bordered table-striped">
+                            <thead class="table-success">
+                                <tr>
+                                    <th style="width:60px;"></th>
+                                    <th>Esférico</th>
+                                    <th>Cilíndrico</th>
+                                    <th>Eje</th>
+                                    <th>Observación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold align-middle">OD</td>
+                                    <td><field name="od_cerca_esferico" nolabel="1" class="w-100"/></td>
+                                    <td><field name="od_cerca_cilindro" nolabel="1" class="w-100"/></td>
+                                    <td><field name="od_cerca_eje"      nolabel="1" class="w-100"/></td>
+                                    <td><field name="od_cerca_obs"      nolabel="1" class="w-100"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold align-middle">OI</td>
+                                    <td><field name="oi_cerca_esferico" nolabel="1" class="w-100"/></td>
+                                    <td><field name="oi_cerca_cilindro" nolabel="1" class="w-100"/></td>
+                                    <td><field name="oi_cerca_eje"      nolabel="1" class="w-100"/></td>
+                                    <td><field name="oi_cerca_obs"      nolabel="1" class="w-100"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold align-middle">DP</td>
+                                    <td><field name="dp_cerca"     nolabel="1" class="w-100"/></td>
+                                    <td colspan="2"><field name="dp_cerca_obs" nolabel="1" class="w-100"/></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Observaciones -->
+                    <group string="Observaciones" class="mt-3">
+                        <field name="observaciones" nolabel="1"
+                               placeholder="Observaciones generales de la receta..."/>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_optical_prescription_list" model="ir.ui.view">
+        <field name="name">optical.prescription.list</field>
+        <field name="model">optical.prescription</field>
+        <field name="arch" type="xml">
+            <tree string="Recetas Ópticas">
+                <field name="fecha"/>
+                <field name="paciente_id"/>
+                <field name="responsable_id"/>
+                <field name="urgente"/>
+                <field name="laboratorio_externo"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_optical_prescription" model="ir.actions.act_window">
+        <field name="name">Recetas Ópticas</field>
+        <field name="res_model">optical.prescription</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- CONSULTA — Formulario rediseñado con tabs inline        -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <record id="view_optical_consultation_form" model="ir.ui.view">
+        <field name="name">optical.consultation.form</field>
+        <field name="model">optical.consultation</field>
+        <field name="arch" type="xml">
+            <form string="Consulta">
+                <header>
+                    <button name="action_crear_ot"
+                            string="Crear Orden de Trabajo"
+                            type="object"
+                            class="btn-primary"
+                            icon="fa-file-text"
+                            invisible="name == 'Nuevo'"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+
+                    <!-- Cabecera -->
+                    <group>
+                        <group string="Paciente">
+                            <field name="paciente_id"
+                                   options="{'no_create': False, 'no_open': False}"
+                                   placeholder="Buscar por nombre o RUT..."/>
+                            <field name="cliente_empresa_id" readonly="1"/>
+                        </group>
+                        <group string="Atención">
+                            <field name="fecha" readonly="1"/>
+                            <field name="responsable_id" readonly="1"/>
+                            <field name="sucursal_id"/>
+                        </group>
+                    </group>
+
+                    <!-- Tabs -->
+                    <notebook>
+
+                        <!-- Tab 1: Anamnesis -->
+                        <page string="Anamnesis" name="anamnesis">
+                            <group>
+                                <group string="Antecedentes de Salud">
+                                    <field name="hipertension"/>
+                                    <field name="diabetes"/>
+                                    <field name="alergias"/>
+                                    <field name="usa_lentes"/>
+                                </group>
+                            </group>
+                            <group string="Observaciones">
+                                <field name="obs_anamnesis" nolabel="1"
+                                       placeholder="Observaciones de anamnesis..."/>
+                            </group>
+                        </page>
+
+                        <!-- Tab 2: Receta Óptica -->
+                        <page string="Receta Óptica" name="receta">
+
+                            <!-- Flags superiores -->
+                            <div class="row mb-3">
+                                <div class="col-3">
+                                    <field name="laboratorio_externo" widget="boolean_toggle"/>
+                                    <label for="laboratorio_externo"/>
+                                </div>
+                                <div class="col-3">
+                                    <field name="urgente" widget="boolean_toggle"/>
+                                    <label for="urgente"/>
+                                </div>
+                            </div>
+
+                            <!-- ═══════════ SECCIÓN LEJOS ═══════════ -->
+                            <div class="row align-items-center mb-2">
+                                <div class="col-auto">
+                                    <field name="incluir_lejos" widget="boolean_toggle"/>
+                                </div>
+                                <div class="col">
+                                    <label for="incluir_lejos" class="fw-bold"/>
+                                </div>
+                            </div>
+
+                            <div invisible="not incluir_lejos">
+                                <table class="table table-sm table-bordered table-striped">
+                                    <thead class="table-primary">
+                                        <tr>
+                                            <th style="width:60px;"></th>
+                                            <th>Esférico</th>
+                                            <th>Cilíndrico</th>
+                                            <th>Eje</th>
+                                            <th>Observación</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="fw-bold align-middle">OD</td>
+                                            <td><field name="od_lejos_esferico" nolabel="1" class="w-100"/></td>
+                                            <td><field name="od_lejos_cilindro" nolabel="1" class="w-100"/></td>
+                                            <td><field name="od_lejos_eje"      nolabel="1" class="w-100"/></td>
+                                            <td><field name="od_lejos_obs"      nolabel="1" class="w-100"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold align-middle">OI</td>
+                                            <td><field name="oi_lejos_esferico" nolabel="1" class="w-100"/></td>
+                                            <td><field name="oi_lejos_cilindro" nolabel="1" class="w-100"/></td>
+                                            <td><field name="oi_lejos_eje"      nolabel="1" class="w-100"/></td>
+                                            <td><field name="oi_lejos_obs"      nolabel="1" class="w-100"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold align-middle">DP</td>
+                                            <td><field name="dp_lejos"     nolabel="1" class="w-100"/></td>
+                                            <td colspan="2"><field name="dp_lejos_obs" nolabel="1" class="w-100"/></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold align-middle">ADD</td>
+                                            <td><field name="add_esfera" nolabel="1" class="w-100"/></td>
+                                            <td colspan="3" class="text-muted small align-middle">
+                                                Si ADD > 0, los campos Cerca se calculan automáticamente.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- ═══════════ SECCIÓN CERCA ═══════════ -->
+                            <div class="row align-items-center mb-2 mt-3">
+                                <div class="col-auto">
+                                    <field name="incluir_cerca" widget="boolean_toggle"/>
+                                </div>
+                                <div class="col">
+                                    <label for="incluir_cerca" class="fw-bold"/>
+                                </div>
+                            </div>
+
+                            <div invisible="not incluir_cerca">
+                                <table class="table table-sm table-bordered table-striped">
+                                    <thead class="table-success">
+                                        <tr>
+                                            <th style="width:60px;"></th>
+                                            <th>Esférico</th>
+                                            <th>Cilíndrico</th>
+                                            <th>Eje</th>
+                                            <th>Observación</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="fw-bold align-middle">OD</td>
+                                            <td><field name="od_cerca_esferico" nolabel="1" class="w-100"/></td>
+                                            <td><field name="od_cerca_cilindro" nolabel="1" class="w-100"/></td>
+                                            <td><field name="od_cerca_eje"      nolabel="1" class="w-100"/></td>
+                                            <td><field name="od_cerca_obs"      nolabel="1" class="w-100"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold align-middle">OI</td>
+                                            <td><field name="oi_cerca_esferico" nolabel="1" class="w-100"/></td>
+                                            <td><field name="oi_cerca_cilindro" nolabel="1" class="w-100"/></td>
+                                            <td><field name="oi_cerca_eje"      nolabel="1" class="w-100"/></td>
+                                            <td><field name="oi_cerca_obs"      nolabel="1" class="w-100"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold align-middle">DP</td>
+                                            <td><field name="dp_cerca"     nolabel="1" class="w-100"/></td>
+                                            <td colspan="2"><field name="dp_cerca_obs" nolabel="1" class="w-100"/></td>
+                                            <td></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Observaciones generales -->
+                            <group string="Observaciones" class="mt-3">
+                                <field name="observaciones" nolabel="1"
+                                       placeholder="Observaciones generales de la receta..."/>
+                            </group>
+
+                        </page>
+
+                        <!-- Tab 3: Observaciones generales -->
+                        <page string="Observaciones" name="obs">
+                            <field name="observaciones" nolabel="1"/>
+                        </page>
+
+                        <!-- Tab 4: Registros vinculados (readonly, solo info) -->
+                        <page string="Registros Generados" name="registros">
+                            <group>
+                                <field name="anamnesis_id" readonly="1"/>
+                                <field name="receta_id" readonly="1"/>
+                            </group>
+                        </page>
+
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_optical_consultation_list" model="ir.ui.view">
+        <field name="name">optical.consultation.list</field>
+        <field name="model">optical.consultation</field>
+        <field name="arch" type="xml">
+            <tree string="Consultas">
+                <field name="name"/>
+                <field name="fecha"/>
+                <field name="paciente_id"/>
+                <field name="cliente_empresa_id"/>
+                <field name="sucursal_id"/>
+                <field name="responsable_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_optical_consultation" model="ir.actions.act_window">
+        <field name="name">Consultas</field>
+        <field name="res_model">optical.consultation</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- EXTENSIÓN RES.PARTNER — pestaña Clínica                -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <record id="view_partner_optical_inherit" model="ir.ui.view">
+        <field name="name">res.partner.optical.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Ocultar campos del formulario principal -->
+            <xpath expr="//field[@name='function']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='website']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='title']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='category_id']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='l10n_cl_sii_taxpayer_type']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='l10n_cl_activity_description']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+
+            <!-- Ocultar todos los tabs excepto Óptica -->
+            <xpath expr="//page[@name='contact_addresses']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//page[@name='sales_purchases']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//page[@name='accounting']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//page[@name='internal_notes']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+
+            <!-- Pestaña Óptica -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Óptica" name="optica">
+                    <group>
+                        <group string="Clasificación">
+                            <field name="tipo_partner"/>
+                            <field name="cliente_empresa_id"
+                                   invisible="tipo_partner != 'paciente'"/>
+                            <field name="fecha_nacimiento"
+                                   invisible="tipo_partner != 'paciente'"/>
+                            <field name="tipo_prevision"
+                                   invisible="tipo_partner != 'paciente'"/>
+                        </group>
+                    </group>
+                    <notebook invisible="tipo_partner != 'paciente'">
+                        <page string="Consultas">
+                            <field name="consulta_ids" readonly="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="fecha"/>
+                                    <field name="sucursal_id"/>
+                                    <field name="responsable_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Recetas">
+                            <field name="receta_ids" readonly="1">
+                                <tree>
+                                    <field name="fecha"/>
+                                    <field name="responsable_id"/>
+                                    <field name="urgente"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- EXTENSIÓN RES.USERS — Sucursales asignadas             -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <record id="view_users_optical_inherit" model="ir.ui.view">
+        <field name="name">res.users.optical.inherit</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Sucursales Óptica" name="sucursales">
+                    <group>
+                        <field name="sucursal_ids" widget="many2many_tags"/>
+                        <field name="sucursal_default_id"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

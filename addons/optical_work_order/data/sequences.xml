@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_optical_work_order" model="ir.sequence">
+        <field name="name">Orden de Trabajo Óptica</field>
+        <field name="code">optical.work.order</field>
+        <field name="prefix">OT/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

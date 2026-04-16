@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Menú raíz -->
+    <menuitem id="menu_optical_clinical_root"
+              name="Clínica Óptica"
+              sequence="10"/>
+
+    <!-- Submenús -->
+    <menuitem id="menu_optical_consultation"
+              name="Consultas"
+              parent="menu_optical_clinical_root"
+              action="action_optical_consultation"
+              sequence="10"/>
+
+    <menuitem id="menu_optical_prescription"
+              name="Recetas Ópticas"
+              parent="menu_optical_clinical_root"
+              action="action_optical_prescription"
+              sequence="20"/>
+
+    <menuitem id="menu_optical_anamnesis"
+              name="Anamnesis"
+              parent="menu_optical_clinical_root"
+              action="action_optical_anamnesis"
+              sequence="30"/>
+
+</odoo>

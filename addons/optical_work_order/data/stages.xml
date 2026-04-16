@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="stage_ingresada" model="optical.work.order.stage">
+        <field name="name">Ingresada</field>
+        <field name="sequence">10</field>
+        <field name="color">0</field>
+    </record>
+    <record id="stage_laboratorio" model="optical.work.order.stage">
+        <field name="name">En Laboratorio</field>
+        <field name="sequence">20</field>
+        <field name="color">3</field>
+    </record>
+    <record id="stage_lista" model="optical.work.order.stage">
+        <field name="name">Lista</field>
+        <field name="sequence">30</field>
+        <field name="color">10</field>
+    </record>
+    <record id="stage_entregada" model="optical.work.order.stage">
+        <field name="name">Entregada</field>
+        <field name="sequence">40</field>
+        <field name="is_final">True</field>
+        <field name="fold">True</field>
+        <field name="color">20</field>
+    </record>
+</odoo>

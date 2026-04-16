@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_optical_consultation" model="ir.sequence">
+        <field name="name">Consulta Óptica</field>
+        <field name="code">optical.consultation</field>
+        <field name="prefix">CON/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

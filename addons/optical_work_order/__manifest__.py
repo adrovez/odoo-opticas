@@ -1,0 +1,25 @@
+{
+    'name': 'Optical Work Order',
+    'version': '17.0.1.0.0',
+    'summary': 'Órdenes de Trabajo para ópticas — OT, Cuotas, Historial',
+    'author': 'Enfocados',
+    'category': 'Healthcare',
+    'depends': [
+        'base',
+        'stock',
+        'sale',
+        'account',
+        'optical_clinical',
+    ],
+    'data': [
+        'security/ir.model.access.csv',
+        'data/sequences.xml',
+        'data/stages.xml',
+        'views/optical_work_order_stage_views.xml',
+        'views/optical_work_order_views.xml',
+        'views/optical_work_order_menus.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'license': 'LGPL-3',
+}

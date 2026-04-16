@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_optical_anamnesis_admin,optical.anamnesis admin,model_optical_anamnesis,base.group_user,1,1,1,1
+access_optical_prescription_admin,optical.prescription admin,model_optical_prescription,base.group_user,1,1,1,1
+access_optical_consultation_admin,optical.consultation admin,model_optical_consultation,base.group_user,1,1,1,1
